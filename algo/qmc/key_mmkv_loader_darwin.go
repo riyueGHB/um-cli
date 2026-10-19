@@ -3,7 +3,6 @@ package qmc
 import (
 	"git.um-react.app/um/cli/algo/common"
 	"git.um-react.app/um/cli/algo/qmc/qmmac"
-	"git.um-react.app/um/cli/internal/mmkv"
 	"go.uber.org/zap"
 )
 
@@ -20,7 +19,7 @@ func LoadMMKVOrDefault(opts MMKVLoaderOptions, logger *zap.Logger) (result commo
 		logger.Warn("LoadMMKVOrDefault: could not read QQMusic v10.x keys", zap.Error(err))
 	}
 
-	allKeys := mmkv.Merge(key1, key2)
+	allKeys := common.MergeQMCKeys(key1, key2)
 	logger.Debug("Keys loaded", zap.Any("keys", allKeys), zap.Int("len", len(allKeys)))
 	return allKeys, nil
 }
