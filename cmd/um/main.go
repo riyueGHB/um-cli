@@ -24,7 +24,6 @@ import (
 	_ "git.um-react.app/um/cli/algo/xiami"
 	_ "git.um-react.app/um/cli/algo/ximalaya"
 	"git.um-react.app/um/cli/internal/ffmpeg"
-	"git.um-react.app/um/cli/internal/mmkv"
 	"git.um-react.app/um/cli/internal/sniff"
 	"git.um-react.app/um/cli/internal/utils"
 	"github.com/fsnotify/fsnotify"
@@ -194,7 +193,7 @@ func appMain(c *cli.Context) (err error) {
 			qmcAndroidKeysPath = "player_process_db"
 		}
 	}
-	qmcKeys = mmkv.Merge(
+	qmcKeys = common.MergeQMCKeys(
 		qmcKeys,
 		qmc.LoadUserMMKV(c.String("qmc-mmkv"), c.String("qmc-mmkv-key"), logger),
 		qmc.LoadAndroidDB(qmcAndroidKeysPath, logger),
