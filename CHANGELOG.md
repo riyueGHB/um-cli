@@ -7,13 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [v0.2.20] - 2026-10-18
+## [v0.2.20] - 2026-10-20
 
 ### Added
 
 - [#2] Support `.mflac2` / `.mgg2` extensions.
 - [#7] Load QMC ekeys from QQ Music Android `player_process_db` (`--qmc-android-db`).
 - [#8] Windows: auto-fetch QMC keys via `qmpc-mmkv-cli` (`--qmpc-mmkv-cli-exe`).
+- [#5] `--ignore-known-non-music-ext` / `--no-ignore-known-non-music-ext` (default on): skip files with no extension or known non-music file.
+
 
 ### Changed
 
